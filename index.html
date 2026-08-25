@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="Portafolio 3D interactivo de Stiven Colorado — Desarrollador Full Stack. Camina por el estudio y explora experiencia, proyectos, skills y contacto." />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Stiven Colorado — Estudio 3D</title>
+    <!-- CSS crítico del cargador, en línea: la hoja principal llega con el módulo
+         JS y sin esto la portada se pinta un instante sin estilos (FOUC). -->
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0c11; color: #eceef3;
+        font-family: "Segoe UI", Inter, system-ui, -apple-system, Roboto, sans-serif; }
+      #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #loader { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+        background: radial-gradient(120% 90% at 50% 0%, #1a1f2b 0%, #0a0c11 60%); transition: opacity .7s ease; }
+      #loader .loader-box { text-align: center; padding: 24px; max-width: 420px; }
+      #loader .eyebrow { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px;
+        letter-spacing: .22em; text-transform: uppercase; color: #e0b26a; margin: 0 0 10px; }
+      #loader h1 { font-size: clamp(30px, 7vw, 46px); margin: 0; font-weight: 800; letter-spacing: -.02em; }
+      #loader .sub { color: #9aa1b1; margin: 8px 0 26px; font-size: 14px; }
+      #loader .bar { height: 2px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; }
+      #loader .bar i { display: block; height: 100%; width: 0%; background: #e0b26a; transition: width .3s ease; }
+      #loader .pct { font-family: ui-monospace, monospace; font-size: 11px; color: #9aa1b1;
+        margin: 10px 0 22px; letter-spacing: .1em; }
+      #enter { font: inherit; font-weight: 600; font-size: 14px; padding: 13px 30px; border-radius: 999px;
+        cursor: pointer; border: 1px solid #e0b26a; background: rgba(224,178,106,.16); color: #e0b26a;
+        transition: .25s ease; opacity: .35; pointer-events: none; }
+      #enter:not([disabled]) { opacity: 1; pointer-events: auto; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BMDIl3Ll.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJ4AfIU1.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="loader">
+      <div class="loader-box">
+        <p class="eyebrow">// Full Stack Developer</p>
+        <h1>Stiven Colorado</h1>
+        <p class="sub">Estudio interactivo en three.js</p>
+        <div class="bar"><i></i></div>
+        <p class="pct"><span>0</span>%</p>
+        <button id="enter" type="button" disabled>Entrar al estudio</button>
+      </div>
+    </div>
+
+    <div id="hud" hidden>
+      <header class="hud-top">
+        <div class="chip">
+          <strong>Stiven Colorado</strong>
+          <span>Full Stack Developer</span>
+        </div>
+        <nav id="zonelist" class="zones" aria-label="Zonas del estudio"></nav>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="Ayuda y controles">?</button>
+      </header>
+
+      <div id="prompt" class="prompt" hidden>
+        <span class="key">E</span>
+        <span class="txt"></span>
+      </div>
+
+      <div class="hud-bottom">
+        <div id="stick" class="stick" aria-hidden="true"><i></i></div>
+        <div class="actions">
+          <button id="btn-zoom-out" class="icon-btn" type="button" aria-label="Alejar cámara">−</button>
+          <button id="btn-rotate" class="icon-btn" type="button" aria-label="Rotar cámara">⟳</button>
+          <button id="btn-zoom-in" class="icon-btn" type="button" aria-label="Acercar cámara">+</button>
+          <button id="btn-action" class="action" type="button">Interactuar</button>
+        </div>
+      </div>
+
+      <p class="hint" id="hint">WASD / flechas para caminar · clic en el suelo para ir · E para interactuar</p>
+    </div>
+
+    <div id="inspect" class="inspect" hidden>
+      <div class="ins-card">
+        <p class="ins-eyebrow">// examinando</p>
+        <p class="ins-title"></p>
+        <div class="ins-actions">
+          <button id="ins-read" type="button">Leer <span>E</span></button>
+          <button id="ins-close" type="button">Cerrar <span>Esc</span></button>
+        </div>
+        <p class="ins-hint">Arrastra para girar la pieza</p>
+      </div>
+    </div>
+
+    <div id="panel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <div class="panel-inner">
+        <button id="panel-close" class="close" type="button" aria-label="Cerrar">✕</button>
+        <p class="eyebrow" id="panel-eyebrow"></p>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body" class="panel-body"></div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button class="close" type="button" aria-label="Cerrar">✕</button>
+      <img alt="" />
+    </div>
+
+  </body>
+</html>
