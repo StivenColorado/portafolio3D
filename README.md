@@ -1,5 +1,7 @@
 # Estudio 3D — Portafolio de Stiven Colorado
 
+**En vivo: https://stivencolorado.github.io/portafolio3D/**
+
 Portafolio interactivo en **TypeScript + three.js** (sin React, sin frameworks 3D).
 Un personaje camina en vista isométrica por un estudio y al pararse en cada zona
 se abre la sección correspondiente.
@@ -9,7 +11,11 @@ pnpm install
 pnpm dev        # http://localhost:5173
 pnpm build      # dist/
 pnpm preview    # sirve dist/
+pnpm deploy     # build + publica dist en la rama gh-pages
 ```
+
+`vite.config.ts` usa `base: './'`, así que las rutas funcionan igual en la raíz
+de un dominio que bajo el subdirectorio `/portafolio3D/` de GitHub Pages.
 
 ## Zonas
 
